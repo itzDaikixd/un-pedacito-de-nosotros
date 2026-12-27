@@ -81,7 +81,8 @@ window.PedacitoModules.memories = ({ cfg, $, $$, escapeHtml, toast, safeLoad, sa
     const focusables = $$('button:not([disabled]):not([style*="visibility: hidden"]), input:not([disabled]), textarea:not([disabled])', modal).filter(el => el.offsetParent !== null);
     if (!focusables.length) return;
     const first = focusables[0], last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    if (!modal.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
   $('#memoryUpload').addEventListener('change', async e => {
