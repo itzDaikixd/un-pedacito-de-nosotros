@@ -1,0 +1,13 @@
+@media(max-width:900px){
+  .nav-links{display:none;position:absolute;left:0;right:0;top:71px;background:#fffcf7;padding:22px;flex-direction:column;gap:20px;text-align:center;border-bottom:1px solid #eadfd9}
+  .nav-links.open{display:flex}
+  .menu-toggle{display:block}
+}
+@media(max-width:600px){
+  .nav{height:62px;padding:0 5%}
+  .nav-links{top:61px}
+  .music-label,.volume-wrap{display:none}
+  .audio-widget{margin-left:auto;margin-right:15px;gap:7px}
+  .music-toggle{margin:0}
+  .menu-toggle{padding:4px}
+}

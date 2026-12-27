@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7efe8">
+  <meta name="description" content="Un pequeño universo hecho con amor, para ti.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Un pedacito de nosotros ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Allura&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/improvements.css">
+</head>
+<body>
+  <a class="skip-link" href="#experience">Saltar al contenido</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="intro" id="intro">
+    <div class="intro-glow"></div><span class="intro-spark spark-one">✦</span><span class="intro-spark spark-two">✧</span>
+    <div class="intro-content">
+      <p class="eyebrow">UNA PEQUEÑA SORPRESA PARA TI</p>
+      <div class="envelope" id="envelope" aria-hidden="true"><div class="env-back"></div><div class="letter-peek"><span>para mi persona favorita</span><i>♡</i></div><div class="env-front"></div><div class="env-flap"></div><span class="seal">♡</span></div>
+      <h1>Tengo algo preparado <em>para ti</em></h1>
+      <button class="button button-dark" id="openIntro">Abrir mi sorpresa <span>↗</span></button>
+      <p class="tiny-note">un pedacito de nosotros · navidad <span class="year"></span></p>
+    </div>
+  </div>
+  <main id="experience" class="experience" aria-hidden="true">
+  <nav class="nav"><a class="brand" href="#home" aria-label="Inicio">u<span>♡</span>n pedacito</a><div class="nav-links"><a href="#historia">Nuestra historia</a><a href="#carta">Una carta</a><a href="#sorpresas">Sorpresas</a><a href="#deseos">Deseos</a><a href="#capsula">Cápsula del tiempo</a><a href="#wrapped">Nuestro Wrapped</a></div><div class="audio-widget"><button class="music-toggle" id="musicToggle" aria-label="Reproducir música"><span class="music-bars"><i></i><i></i><i></i><i></i></span><span class="music-label">Nuestra canción</span><span class="music-state">▶</span></button><label class="volume-wrap" aria-label="Volumen">♪<input type="range" id="volumeControl" min="0" max="1" step="0.01" value="0.7" aria-label="Volumen de la música"></label><button class="music-change" id="musicChange" aria-label="Cambiar canción" title="Cambiar canción">＋</button></div><button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button></nav>
+    <section class="hero" id="home"><div class="hero-decor decor-left">✳</div><div class="hero-decor decor-right">✧</div><div class="hero-copy"><p class="eyebrow">PARA <span data-her>MI AMOR</span>, CON TODO MI CORAZÓN</p><h2>Mi lugar favorito<br>es <em>contigo.</em></h2><p class="hero-dedication" data-dedication>Qué suerte la mía de coincidir contigo.</p><div class="love-counter" id="loveCounter"><div class="counter-unit"><span id="cntDays">00</span><label>días</label></div><div class="counter-unit"><span id="cntHours">00</span><label>horas</label></div><div class="counter-unit"><span id="cntMins">00</span><label>min</label></div><div class="counter-unit"><span id="cntSecs">00</span><label>seg</label></div></div><div class="heart-pulse">♡</div><a class="button button-light" href="#historia">Ven, te cuento <span>↓</span></a><div class="hero-foot">HECHO CON AMOR <span>✦</span> SOLO PARA TI</div></div><div class="hero-image"><div class="hero-photo"><img src="assets/images/aventura-roblox.png" alt="Nuestra aventura compartida en Roblox" loading="eager" fetchpriority="high" decoding="async"><div class="photo-caption">Nuestra aventura <span>♡</span></div></div><span class="hero-flower">✿</span><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span></div></section>
+    <section class="story section-pad" id="historia"><div class="section-heading"><p class="eyebrow">CAPÍTULO UNO · NUESTROS RECUERDOS</p><h2>Pequeños momentos,<br><em>un mundo entero.</em></h2><p>Algunas de mis partes favoritas de la vida tienen tu nombre.</p></div><div class="timeline-line"><span>↓</span></div><div class="memory-grid" id="memoryGrid"></div><div class="story-actions"><button class="text-button" id="addMemory">＋ Agregar un recuerdo</button><span class="editor-hint">Puedes editar, añadir o quitar fotos en cualquier momento</span></div></section>
+    <section class="letter-section section-pad" id="carta"><div class="letter-art"><span class="flower-stamp">✿</span><span class="letter-star">✧</span><div class="paper"><div class="paper-top">PARA MI PERSONA FAVORITA <span>♡</span></div><p class="letter-greeting">Mi <em>amor,</em></p><div class="letter-body" id="letterBody"></div><p class="letter-signoff">Con todo mi cariño,</p><p class="signature" data-signature>Con todo mi amor</p><span class="paper-rose">❀</span></div>
+      <div class="her-reply" id="herReplyBox">
+        <p class="eyebrow">AHORA TE TOCA A TI</p>
+        <h3>¿Quieres dejarme una respuesta? <span>♡</span></h3>
+        <p class="her-reply-note">Se guarda solo en este navegador, para que la vuelvas a encontrar cuando abras la página.</p>
+        <label for="herReplyText" class="sr-only">Tu respuesta para mí</label>
+        <textarea id="herReplyText" rows="4" placeholder="Escribe aquí lo que quieras decirme…"></textarea>
+        <div class="her-reply-actions"><button class="button button-dark" id="saveReply" type="button">Guardar mi respuesta <span>♡</span></button><button class="text-button danger" id="clearReply" type="button">Borrar</button></div>
+        <p class="her-reply-saved" id="herReplySaved" aria-live="polite"></p>
+      </div></div><div class="letter-intro"><p class="eyebrow">CAPÍTULO DOS · UNAS PALABRAS</p><h2>Hay cosas que<br>merecen decirse <em>despacito.</em></h2><p>Preparé estas palabras pensando en ti. Léelas sin prisa, como si te las dijera cerquita.</p><button class="button button-dark" id="readLetter">Leer mi carta <span>♡</span></button></div></section>
+    <section class="surprises section-pad" id="sorpresas"><div class="section-heading"><p class="eyebrow">CAPÍTULO TRES · UN POQUITO DE MAGIA</p><h2>Para abrir <em>cuando quieras.</em></h2><p>Pequeños regalitos guardados aquí, solo para ti.</p><div class="discovery"><span id="discoveredCount">0</span> de 5 sorpresas descubiertas <span class="discovery-heart">♡</span></div></div><div class="gift-grid" id="giftGrid"></div></section>
+    <section class="bucket-section section-pad" id="deseos"><div class="section-heading"><p class="eyebrow">NUESTRA LISTA DE SUEÑOS</p><h2>Cosas por hacer <em>juntos.</em></h2><p>Pequeños y grandes momentos que nos faltan por vivir.</p></div><div class="bucket-list" id="bucketList"></div></section>
+    <section class="capsule-section section-pad" id="capsula"><div class="section-heading"><p class="eyebrow">MENSAJES QUE VIAJAN EN EL TIEMPO</p><h2>Cápsulas para <em>abrir a su hora.</em></h2><p>Algunas palabras están guardadas para un día especial… y otras se pueden abrir antes si sabes la clave.</p></div><div class="capsule-grid" id="capsuleGrid"></div></section>
+    <section class="christmas section-pad" id="final"><div class="snowfall" aria-hidden="true"></div><div class="tree-ornament">✳<span>♡</span></div><p class="eyebrow">EL MEJOR REGALO ES COMPARTIR</p><h2>Feliz Navidad,<br><em data-her>mi amor</em></h2><p class="final-message" data-final>Mi lugar favorito siempre será a tu lado.</p><button class="button button-light" id="finaleButton">Un último deseo <span>✧</span></button><div class="finale-message" id="finaleMessage">Que nunca nos falten motivos para encontrarnos. <span>♡</span></div><p class="final-signature">Con amor, <span data-signature>Con todo mi amor</span></p><div class="footer-line">HECHO CON AMOR, PARA SIEMPRE <span>♡</span></div></section>
+    <section class="wrapped section-pad" id="wrapped"><div class="wrapped-top"><p class="eyebrow">UN RESUMEN DE LO NUESTRO</p><span class="wrapped-year">2026 <span>♡</span></span></div><div class="wrapped-progress" role="progressbar" aria-label="Progreso del Wrapped" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"><span id="wrappedProgress"></span></div><div class="wrapped-stage" id="wrappedStage" tabindex="0" aria-live="polite"></div><div class="wrapped-controls"><button class="wrapped-arrow" id="wrappedPrev" aria-label="Pantalla anterior">←</button><span id="wrappedCounter">1 / 7</span><button class="wrapped-arrow" id="wrappedNext" aria-label="Siguiente pantalla">→</button></div><p class="wrapped-hint">USA LAS FLECHAS O TOCA PARA CONTINUAR</p></section>
+  </main>
+  <div class="modal" id="memoryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true"><div class="modal-card"><button class="modal-close" data-close="memoryModal" aria-label="Cerrar">×</button><p class="eyebrow">UN RECUERDO PARA GUARDAR</p><h3 id="modalTitle">Agregar un recuerdo</h3><form id="memoryForm"><input type="hidden" id="memoryIndex"><label>Fecha o momento<input id="memoryDate" required placeholder="Nuestro primer viaje"></label><label>Título<input id="memoryName" required placeholder="Un día inolvidable"></label><label>Dedicatoria<textarea id="memoryText" rows="3" placeholder="Cuéntame por qué lo recuerdas..."></textarea></label><label>Foto<input id="memoryImage" placeholder="https://... o elige un archivo"><input type="file" id="memoryUpload" accept="image/*" class="file-input"></label><div class="modal-actions"><button type="button" class="text-button danger" id="deleteMemory">Eliminar recuerdo</button><button class="button button-dark" type="submit">Guardar recuerdo</button></div></form><p class="modal-tip">Las fotos elegidas desde tu dispositivo y tus cambios se guardan en este navegador.</p></div></div>
+  <audio id="audioPlayer" preload="none"></audio><input type="file" accept="audio/*" id="musicUpload" hidden>
+  <div class="surprise-reveal" id="surpriseReveal" role="dialog" aria-modal="true" aria-labelledby="revealTitle" aria-describedby="revealMessage" aria-hidden="true"><div class="reveal-card"><button class="reveal-close" id="closeSurprise" type="button" aria-label="Cerrar sorpresa">×</button><div class="reveal-aura" aria-hidden="true"><span class="reveal-ring"></span><span class="reveal-spark spark-a">✦</span><span class="reveal-spark spark-b">✧</span><span class="reveal-spark spark-c">♡</span><span class="reveal-gift" id="revealIcon">♡</span></div><p class="eyebrow">UN MENSAJE SOLO PARA TI</p><h2 id="revealTitle"></h2><div class="reveal-divider"><span>✧</span><i></i><span>♡</span><i></i><span>✧</span></div><p class="reveal-message" id="revealMessage"></p><button class="reveal-keep" id="closeSurpriseBottom" type="button">Guardar en el corazón <span>♡</span></button></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="config/content.js"></script>
+  <script src="js/memories.js"></script><script src="js/surprises.js"></script><script src="js/music.js"></script><script src="js/navigation.js"></script><script src="js/reply.js"></script><script src="js/capsules.js"></script><script src="js/main.js"></script>
+</body></html>
