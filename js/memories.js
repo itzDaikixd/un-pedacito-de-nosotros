@@ -1,5 +1,5 @@
 window.PedacitoModules = window.PedacitoModules || {};
-window.PedacitoModules.memories = ({ cfg, $, $$, escapeHtml, toast, safeLoad, safeSave, safeImageUrl }) => {
+window.PedacitoModules.memories = ({ cfg, $, $$, escapeHtml, toast, safeLoad, safeSave, safeImageUrl, syncLock }) => {
   const FALLBACK_PHOTO = 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=85';
   let memories = safeLoad('pedacito-memories', cfg.memories || []);
   const modal = $('#memoryModal');
@@ -8,7 +8,7 @@ window.PedacitoModules.memories = ({ cfg, $, $$, escapeHtml, toast, safeLoad, sa
   const openModal = show => {
     modal.classList.toggle('show', show);
     modal.setAttribute('aria-hidden', String(!show));
-    document.body.classList.toggle('lock-modal', show);
+    syncLock();
     if (show) {
       lastFocused = document.activeElement;
       setTimeout(() => $('#memoryDate').focus(), 30);
@@ -42,6 +42,9 @@ window.PedacitoModules.memories = ({ cfg, $, $$, escapeHtml, toast, safeLoad, sa
     $('#memoryDate').value = m.date || '';
     $('#memoryName').value = m.title || '';
     $('#memoryText').value = m.text || '';
+    // Las fotos subidas se guardan como data: y no se muestran en el campo de URL,
+    // pero se conservan al editar el texto si el campo queda vacío.
+    $('#memoryImage').dataset.original = safeImageUrl(m.image) || '';
     $('#memoryImage').value = m.image && !m.image.startsWith('data:') ? m.image : '';
     $('#deleteMemory').style.visibility = index < 0 ? 'hidden' : 'visible';
     openModal(true);
@@ -95,12 +98,14 @@ window.PedacitoModules.memories = ({ cfg, $, $$, escapeHtml, toast, safeLoad, sa
     e.preventDefault();
     const index = Number($('#memoryIndex').value);
     const old = memories[index] || {};
+    const newTitle = $('#memoryName').value.trim();
+    const image = safeImageUrl($('#memoryImage').value) || safeImageUrl($('#memoryImage').dataset.original) || FALLBACK_PHOTO;
     const item = {
       date: $('#memoryDate').value.trim(),
-      title: $('#memoryName').value.trim(),
+      title: newTitle,
       text: $('#memoryText').value.trim(),
-      image: safeImageUrl($('#memoryImage').value) || FALLBACK_PHOTO,
-      alt: old.alt || $('#memoryName').value.trim(),
+      image,
+      alt: old.alt && old.alt !== old.title ? old.alt : newTitle,
     };
     const next = memories.slice();
     if (index >= 0) next[index] = item; else next.push(item);

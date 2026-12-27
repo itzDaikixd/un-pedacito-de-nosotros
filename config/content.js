@@ -1,11 +1,12 @@
-/* PERSONALIZA AQUÍ: cambia nombres, textos, fechas, recuerdos y música. */
+/* PERSONALIZA AQUÍ: cambia nombres, textos, fechas, recuerdos y música.
+   Para el título y la firma con nombres reales, reemplaza herName y yourName. */
 window.LOVE_CONFIG = {
   herName: "Mi amor",
   yourName: "Con todo mi amor",
   dedication: "Qué suerte la mía de coincidir contigo.",
   startDate: "2026-09-01T00:00:00", // Fecha de inicio para el contador en vivo
   firstMeeting: "El día que empezó nuestro siempre",
-  letter: "A veces me pregunto cómo se veía mi vida antes de ti. Debía ser bonita, sí, pero le faltaba esa luz que aparece cuando sonríes.`n`nGracias por cada conversación que se alarga, cada abrazo que arregla el día y cada pequeño momento que, contigo, se vuelve inolvidable. Me encanta seguir descubriéndote y construir recuerdos a tu lado.`n`nEsta Navidad solo quiero recordarte cuánto te quiero y lo feliz que me hace compartir este pedacito de vida contigo.",
+  letter: "A veces me pregunto cómo se veía mi vida antes de ti. Debía ser bonita, sí, pero le faltaba esa luz que aparece cuando sonríes.\n\nGracias por cada conversación que se alarga, cada abrazo que arregla el día y cada pequeño momento que, contigo, se vuelve inolvidable. Me encanta seguir descubriéndote y construir recuerdos a tu lado.\n\nEsta Navidad solo quiero recordarte cuánto te quiero y lo feliz que me hace compartir este pedacito de vida contigo.",
   finalMessage: "Mi lugar favorito siempre será a tu lado.",
   // Cápsulas del tiempo: se abren solas al llegar la fecha, o antes con la clave (si la pones).
   timeCapsules: [
@@ -52,7 +53,7 @@ window.LOVE_CONFIG = {
   // y pasa automáticamente de una canción a la siguiente sin cortarse.
   // Para que "Reina Pepiada" suene también en la página, coloca tu MP3 en
   // assets/music/reina-pepiada.mp3 y pon esa ruta en el campo src de la primera canción.
-  music: "assets/music/love-piano.mp3",
+  music: "assets/music/love-guitar.mp3",
   playlist: [
     {
       title: "Reina Pepiada",
@@ -61,8 +62,8 @@ window.LOVE_CONFIG = {
       link: "https://open.spotify.com/track/03V0FZwKTJhXeW2zVNkyP7",
       special: true
     },
-    { title: "A Simple Love Song", artist: "JuliusH", src: "assets/music/love-piano.mp3" },
     { title: "A Short Acoustic Guitar Love Song", artist: "JuliusH", src: "assets/music/love-guitar.mp3" },
+    { title: "A Simple Love Song", artist: "JuliusH", src: "assets/music/love-piano.mp3" },
     { title: "Amore Italiano", artist: "JuliusH", src: "assets/music/amore-italiano.mp3" }
   ],
   memories: [

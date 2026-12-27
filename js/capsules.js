@@ -8,11 +8,12 @@ window.PedacitoModules.capsules = ({ cfg, $, $$, escapeHtml, toast, safeLoad, sa
   const dateFmt = new Intl.DateTimeFormat('es-CO', { day: '2-digit', month: 'short', year: 'numeric' });
   const isUnlocked = (c, now) => opened.has(c.id) || (Number.isFinite(new Date(c.unlockAt).getTime()) && now >= new Date(c.unlockAt).getTime());
   const countdown = ms => {
-    const totalMin = Math.max(0, Math.floor(ms / 60000));
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
     return {
-      days: Math.floor(totalMin / 1440),
-      hours: Math.floor((totalMin % 1440) / 60),
-      mins: totalMin % 60,
+      days: Math.floor(totalSec / 86400),
+      hours: Math.floor((totalSec % 86400) / 3600),
+      mins: Math.floor((totalSec % 3600) / 60),
+      secs: totalSec % 60,
     };
   };
   const escapeAttr = value => escapeHtml(value);
@@ -20,7 +21,8 @@ window.PedacitoModules.capsules = ({ cfg, $, $$, escapeHtml, toast, safeLoad, sa
   const render = () => {
     const now = Date.now();
     grid.innerHTML = capsules.map(c => {
-      const target = new Date(c.unlockAt).getTime();
+      const parsed = new Date(c.unlockAt).getTime();
+      const target = Number.isFinite(parsed) ? parsed : now;
       const unlocked = isUnlocked(c, now);
       const dateLabel = Number.isFinite(target) ? dateFmt.format(new Date(target)).toUpperCase() : 'PRÓXIMAMENTE';
       const t = countdown(target - now);
@@ -38,6 +40,7 @@ window.PedacitoModules.capsules = ({ cfg, $, $$, escapeHtml, toast, safeLoad, sa
                <div><b>${t.days}</b><small>DÍAS</small></div>
                <div><b>${String(t.hours).padStart(2, '0')}</b><small>HORAS</small></div>
                <div><b>${String(t.mins).padStart(2, '0')}</b><small>MIN</small></div>
+               <div><b>${String(t.secs).padStart(2, '0')}</b><small>SEG</small></div>
              </div>${codeButton}`}
       </article>`;
     }).join('');
@@ -66,13 +69,15 @@ window.PedacitoModules.capsules = ({ cfg, $, $$, escapeHtml, toast, safeLoad, sa
   render();
   setInterval(() => {
     const now = Date.now();
-    $$('[data-countdown]', grid).forEach(box => {
+    const boxes = $$('[data-countdown]', grid);
+    for (const box of boxes) {
       const c = capsules.find(item => item.id === box.dataset.countdown);
-      if (!c) return;
-      if (isUnlocked(c, now)) { render(); return; }
-      const t = countdown(new Date(c.unlockAt).getTime() - now);
-      const values = [t.days, String(t.hours).padStart(2, '0'), String(t.mins).padStart(2, '0')];
-      $$('b', box).forEach((el, i) => { el.textContent = values[i]; });
-    });
-  }, 30000);
+      if (!c) continue;
+      if (isUnlocked(c, now)) { render(); break; }
+      const target = new Date(c.unlockAt).getTime();
+      const t = countdown((Number.isFinite(target) ? target : now) - now);
+      const values = [t.days, String(t.hours).padStart(2, '0'), String(t.mins).padStart(2, '0'), String(t.secs).padStart(2, '0')];
+      $$('b', box).forEach((el, i) => { el.textContent = values[i] ?? ''; });
+    }
+  }, 1000);
 };

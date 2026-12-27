@@ -1,5 +1,5 @@
 window.PedacitoModules = window.PedacitoModules || {};
-window.PedacitoModules.music = ({ cfg, $, $$, escapeHtml, toast }) => {
+window.PedacitoModules.music = ({ cfg, $, $$, escapeHtml, toast, syncLock }) => {
   const audio = $('#audioPlayer');
   const playButton = $('#musicToggle');
   const changeButton = $('#musicChange');
@@ -9,7 +9,7 @@ window.PedacitoModules.music = ({ cfg, $, $$, escapeHtml, toast }) => {
   const modal = $('#playlistModal');
   const listEl = $('#playlistTracks');
   const specialEl = $('#playlistSpecial');
-  const state = { custom: [], failed: new Set(), index: 0, userPaused: false, started: false };
+  const state = { custom: [], failed: new Set(), index: 0, userPaused: false, started: false, warned: false, lastFocused: null };
 
   const safeUrl = url => /^(https?:\/\/|data:audio\/|blob:|\.{0,2}\/|assets\/)/i.test(String(url ?? '').trim());
   const baseTracks = Array.isArray(cfg.playlist) && cfg.playlist.length
@@ -27,14 +27,22 @@ window.PedacitoModules.music = ({ cfg, $, $$, escapeHtml, toast }) => {
     $('.music-state').textContent = playing ? 'Ⅱ' : '▶';
     const track = current();
     if (label) label.textContent = track ? `${track.title}${track.artist ? ` · ${track.artist}` : ''}` : (cfg.wrapped?.song || 'Nuestra canción');
-    renderList();
+    if (modal.classList.contains('show')) renderList();
   };
 
   const openModal = show => {
+    if (show === modal.classList.contains('show')) return;
     modal.classList.toggle('show', show);
     modal.setAttribute('aria-hidden', String(!show));
-    document.body.classList.toggle('lock-modal', show);
-    if (show) renderList();
+    syncLock();
+    if (show) {
+      state.lastFocused = document.activeElement;
+      renderList();
+      setTimeout(() => modal.querySelector('.modal-close')?.focus(), 30);
+    } else {
+      state.lastFocused?.focus?.();
+      state.lastFocused = null;
+    }
   };
 
   const renderSpecial = () => {
@@ -42,6 +50,9 @@ window.PedacitoModules.music = ({ cfg, $, $$, escapeHtml, toast }) => {
     if (!specialEl) return;
     if (!special) { specialEl.innerHTML = ''; return; }
     const local = safeUrl(special.src) && !state.failed.has(special.src);
+    const spotifyId = String(special.link || '').match(/open\.spotify\.com\/track\/([A-Za-z0-9]+)/)?.[1];
+    const safeLink = /^https:\/\/open\.spotify\.com\//i.test(String(special.link || '')) ? special.link : '';
+    const fullTitle = `${special.title || 'Nuestra canción'}${special.artist ? ` · ${special.artist}` : ''}`;
     specialEl.innerHTML = `
       <div class="playlist-featured">
         <span class="playlist-featured-icon">♡</span>
@@ -49,14 +60,14 @@ window.PedacitoModules.music = ({ cfg, $, $$, escapeHtml, toast }) => {
           <p class="eyebrow">NUESTRA CANCIÓN</p>
           <h4>${escapeHtml(special.title)}${special.artist ? ` <small>· ${escapeHtml(special.artist)}</small>` : ''}</h4>
           ${local ? `<button class="text-button" type="button" id="playSpecial">▶ Reproducir aquí</button>` : ''}
-          ${special.link ? `<a class="text-button" href="${escapeHtml(special.link)}" target="_blank" rel="noopener noreferrer">Escuchar en Spotify ↗</a>` : ''}
+          ${safeLink ? `<a class="text-button" href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer">Escuchar en Spotify ↗</a>` : ''}
         </div>
       </div>
-      ${local ? '' : `<iframe class="spotify-embed" src="https://open.spotify.com/embed/track/03V0FZwKTJhXeW2zVNkyP7?utm_source=generator&theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Reina Pepiada · Álvaro Díaz en Spotify"></iframe>`}
+      ${spotifyId ? `<iframe class="spotify-embed" src="https://open.spotify.com/embed/track/${spotifyId}?utm_source=generator&theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="${escapeHtml(fullTitle)} en Spotify"></iframe>` : ''}
     `;
     $('#playSpecial')?.addEventListener('click', () => {
-      const idx = tracks().findIndex(t => t.src === special.src);
-      if (idx >= 0) { state.index = idx; load(idx, true); }
+      const idx = playable().findIndex(t => t.src === special.src);
+      if (idx >= 0) load(idx, true);
     });
   };
 
@@ -71,9 +82,7 @@ window.PedacitoModules.music = ({ cfg, $, $$, escapeHtml, toast }) => {
         <span class="playlist-bars" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>`).join('');
     $$('.playlist-item', listEl).forEach(el => el.addEventListener('click', () => {
-      const idx = Number(el.dataset.index);
-      state.index = idx;
-      load(idx, true);
+      load(Number(el.dataset.index), true);
     }));
   };
 
@@ -84,16 +93,20 @@ window.PedacitoModules.music = ({ cfg, $, $$, escapeHtml, toast }) => {
       state.index = 0;
       audio.src = first.src;
       label && (label.textContent = `${first.title}${first.artist ? ` · ${first.artist}` : ''}`);
-      renderList();
+      if (modal.classList.contains('show')) renderList();
     }
     try {
       await audio.play();
       state.userPaused = false;
+      state.warned = false;
       sync();
       if (!quiet) toast(`♪ Sonando: ${current()?.title || 'nuestra canción'} ♡`);
     } catch {
       sync();
-      if (state.started && !quiet) toast('Toca ♪ para activar la música ♡');
+      if (state.started && !state.warned) {
+        state.warned = true;
+        toast('Toca ♪ para activar la música ♡');
+      }
     }
   };
 
@@ -119,10 +132,10 @@ window.PedacitoModules.music = ({ cfg, $, $$, escapeHtml, toast }) => {
   audio.addEventListener('ended', () => { if (!state.userPaused) load(state.index + 1, true); });
   audio.addEventListener('error', () => {
     const broken = audio.getAttribute('src');
+    const brokenIdx = playable().findIndex(t => t.src === broken);
     if (broken) state.failed.add(broken);
     if (!state.userPaused && playable().length) {
-      const fallback = state.failed.has(broken) ? tracks().findIndex(t => t.src === broken) + 1 : state.index;
-      load(fallback, true);
+      load(brokenIdx >= 0 ? brokenIdx : state.index, true);
     } else {
       sync();
       toast('No se pudo cargar esta canción. Elige otra en la playlist ♡');
@@ -136,19 +149,35 @@ window.PedacitoModules.music = ({ cfg, $, $$, escapeHtml, toast }) => {
   changeButton.addEventListener('click', () => openModal(!modal.classList.contains('show')));
   $$('[data-close="playlistModal"]').forEach(el => el.addEventListener('click', () => openModal(false)));
   modal.addEventListener('click', e => { if (e.target === modal) openModal(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('show')) openModal(false); });
+  document.addEventListener('keydown', e => {
+    if (!modal.classList.contains('show')) return;
+    if (e.key === 'Escape') { e.preventDefault(); openModal(false); return; }
+    if (e.key !== 'Tab') return;
+    const focusables = $$('button:not([disabled]), a[href], input:not([disabled])', modal).filter(el => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   $('#playlistUpload').addEventListener('click', () => upload.click());
   upload.addEventListener('change', e => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > 30_000_000 || (file.type && !file.type.startsWith('audio/'))) {
+      toast('Elige un archivo de audio de menos de 30 MB.');
+      upload.value = '';
+      return;
+    }
     const src = URL.createObjectURL(file);
-    state.custom.push({ title: file.name.replace(/\.[^.]+$/, ''), artist: 'Tu canción', src });
+    const cleanName = file.name.replace(/\.[^.]+$/, '');
+    state.custom.push({ title: cleanName, artist: 'Tu canción', src });
     state.userPaused = false;
     renderSpecial();
     load(playable().length - 1, true);
-    toast(`Añadida a la playlist: ${file.name.replace(/\.[^.]+$/, '')} ♡`);
+    toast(`Añadida a la playlist: ${cleanName} ♡`);
     upload.value = '';
   });
+  window.addEventListener('pagehide', () => state.custom.forEach(t => URL.revokeObjectURL(t.src)));
 
   const savedVolumeRaw = (() => { try { return localStorage.getItem('pedacito-volume'); } catch { return null; } })();
   const savedVolume = savedVolumeRaw === null ? NaN : Number(savedVolumeRaw);
