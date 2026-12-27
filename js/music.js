@@ -150,7 +150,8 @@ window.PedacitoModules.music = ({ cfg, $, $$, escapeHtml, toast }) => {
     upload.value = '';
   });
 
-  const savedVolume = Number((() => { try { return localStorage.getItem('pedacito-volume'); } catch { return null; } })());
+  const savedVolumeRaw = (() => { try { return localStorage.getItem('pedacito-volume'); } catch { return null; } })();
+  const savedVolume = savedVolumeRaw === null ? NaN : Number(savedVolumeRaw);
   audio.volume = Number.isFinite(savedVolume) && savedVolume >= 0 && savedVolume <= 1 ? savedVolume : (Number(volume.value) || 0.7);
   volume.value = String(audio.volume);
   volume.addEventListener('input', e => {
