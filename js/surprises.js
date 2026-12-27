@@ -1,5 +1,5 @@
 window.PedacitoModules = window.PedacitoModules || {};
-window.PedacitoModules.surprises = ({ cfg, $, $$, escapeHtml, toast, safeLoad, safeSave, syncLock }) => {
+window.PedacitoModules.surprises = ({ cfg, $, $$, escapeHtml, toast, safeLoad, safeSave, syncLock, focusDialog }) => {
   const gifts = cfg.surprises || [];
   const opened = new Set(safeLoad('pedacito-opened', []).filter(i => Number.isInteger(i) && i >= 0 && i < gifts.length));
   const modal = $('#surpriseReveal');
@@ -32,7 +32,7 @@ window.PedacitoModules.surprises = ({ cfg, $, $$, escapeHtml, toast, safeLoad, s
     modal.classList.add('show');
     modal.setAttribute('aria-hidden', 'false');
     syncLock();
-    $('#closeSurprise').focus();
+    focusDialog(modal, $('#closeSurprise'));
   };
 
   const unlock = (i, trigger) => {

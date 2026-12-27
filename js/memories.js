@@ -1,5 +1,5 @@
 window.PedacitoModules = window.PedacitoModules || {};
-window.PedacitoModules.memories = ({ cfg, $, $$, escapeHtml, toast, safeLoad, safeSave, safeImageUrl, syncLock }) => {
+window.PedacitoModules.memories = ({ cfg, $, $$, escapeHtml, toast, safeLoad, safeSave, safeImageUrl, syncLock, focusDialog }) => {
   const FALLBACK_PHOTO = 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=85';
   let memories = safeLoad('pedacito-memories', cfg.memories || []);
   const modal = $('#memoryModal');
@@ -11,7 +11,7 @@ window.PedacitoModules.memories = ({ cfg, $, $$, escapeHtml, toast, safeLoad, sa
     syncLock();
     if (show) {
       lastFocused = document.activeElement;
-      setTimeout(() => $('#memoryDate').focus(), 30);
+      focusDialog(modal, $('#memoryDate'));
     } else {
       $('#memoryUpload').value = '';
       lastFocused?.focus?.();

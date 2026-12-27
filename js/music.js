@@ -1,5 +1,5 @@
 window.PedacitoModules = window.PedacitoModules || {};
-window.PedacitoModules.music = ({ cfg, $, $$, escapeHtml, toast, syncLock }) => {
+window.PedacitoModules.music = ({ cfg, $, $$, escapeHtml, toast, syncLock, focusDialog }) => {
   const audio = $('#audioPlayer');
   const playButton = $('#musicToggle');
   const changeButton = $('#musicChange');
@@ -38,7 +38,7 @@ window.PedacitoModules.music = ({ cfg, $, $$, escapeHtml, toast, syncLock }) => 
     if (show) {
       state.lastFocused = document.activeElement;
       renderList();
-      setTimeout(() => modal.querySelector('.modal-close')?.focus(), 30);
+      focusDialog(modal, modal.querySelector('.modal-close'));
     } else {
       state.lastFocused?.focus?.();
       state.lastFocused = null;

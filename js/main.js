@@ -9,6 +9,17 @@
   const safeSave = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { toast('No se pudo guardar: el almacenamiento del navegador está lleno.'); return false; } };
   const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const syncLock = () => document.body.classList.toggle('lock-modal', !!$('.modal.show, .surprise-reveal.show'));
+  const focusDialog = (dialog, target) => {
+    if (!dialog) return;
+    dialog.setAttribute('tabindex', '-1');
+    dialog.focus({ preventScroll: true });
+    const tryTarget = (tries = 0) => {
+      if (!dialog.classList.contains('show')) return;
+      if (target && getComputedStyle(target).visibility === 'visible') { target.focus({ preventScroll: true }); return; }
+      if (tries < 15) setTimeout(() => tryTarget(tries + 1), 40);
+    };
+    tryTarget();
+  };
   const safeImageUrl = url => { const s = String(url ?? '').trim(); return /^(https?:\/\/|data:image\/|blob:|\.{0,2}\/|assets\/)/i.test(s) ? s : ''; };
   const bindImageFallback = (root = document) => $$('img', root).forEach(img => {
     img.loading = img.loading || 'lazy';
@@ -262,7 +273,7 @@
     });
   }
 
-  const shared = { cfg, $, $$, escapeHtml, toast, safeLoad, safeSave, reducedMotion, safeImageUrl, syncLock };
+  const shared = { cfg, $, $$, escapeHtml, toast, safeLoad, safeSave, reducedMotion, safeImageUrl, syncLock, focusDialog };
   for (const name of ['memories', 'surprises', 'music', 'navigation', 'reply', 'capsules']) {
     try { window.PedacitoModules?.[name]?.(shared); } catch (err) { console.error(`No se pudo iniciar ${name}:`, err); }
   }
