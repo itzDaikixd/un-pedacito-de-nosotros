@@ -48,7 +48,23 @@ window.LOVE_CONFIG = {
     insidePhrases: ["Ostia, tío", "Quiero sushi"],
     nextYearWish: "Verte en persona y darnos ese abrazo que tenemos pendiente."
   },
-  music: "",
+  // Música: la playlist arranca sola al abrir el sobre (los navegadores exigen una interacción previa)
+  // y pasa automáticamente de una canción a la siguiente sin cortarse.
+  // Para que "Reina Pepiada" suene también en la página, coloca tu MP3 en
+  // assets/music/reina-pepiada.mp3 y pon esa ruta en el campo src de la primera canción.
+  music: "assets/music/love-piano.mp3",
+  playlist: [
+    {
+      title: "Reina Pepiada",
+      artist: "Álvaro Díaz",
+      src: "",
+      link: "https://open.spotify.com/track/03V0FZwKTJhXeW2zVNkyP7",
+      special: true
+    },
+    { title: "A Simple Love Song", artist: "JuliusH", src: "assets/music/love-piano.mp3" },
+    { title: "A Short Acoustic Guitar Love Song", artist: "JuliusH", src: "assets/music/love-guitar.mp3" },
+    { title: "Amore Italiano", artist: "JuliusH", src: "assets/music/amore-italiano.mp3" }
+  ],
   memories: [
     { date: "Un retrato para guardar", title: "Tú, mi persona favorita", text: "Una de esas fotos tuyas que siempre me alegra volver a mirar.", image: "assets/images/retrato-especial.png", alt: "Retrato especial en blanco y negro" },
     { date: "Un momento contigo", title: "Tu sonrisa", text: "Un recuerdo bonito de ti que quiero tener siempre cerca.", image: "assets/images/retrato-espejo.png", alt: "Retrato frente al espejo" },

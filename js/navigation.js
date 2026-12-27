@@ -17,6 +17,7 @@ window.PedacitoModules.navigation = ({ $, $$, reducedMotion }) => {
   $('#openIntro').addEventListener('click', () => {
     const button = $('#openIntro');
     button.disabled = true;
+    window.PedacitoModules?.startMusic?.();
     $('#envelope').classList.add('open');
     const finish = () => {
       $('#intro').classList.add('is-gone');
